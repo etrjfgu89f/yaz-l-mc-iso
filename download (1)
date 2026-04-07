@@ -1,0 +1,40 @@
+# Codus OS Sistem Yapılandırması
+# /etc/codus-os/config.conf
+
+[System]
+name=Codus OS
+version=1.0
+codename=Cyber-Leopard
+base=Ubuntu 24.04 LTS / Pardus 23
+arch=amd64
+
+[Theme]
+name=Cyber-Leopard
+primary_color=#39FF14
+background_color=#000000
+panel_color=#0a0a0a
+border_color=#1f4f1f
+text_color=#c8ffc8
+logo=/usr/share/codus-os/icons/leopard-logo.svg
+wallpaper=/usr/share/codus-os/wallpapers/cyber-leopard.png
+
+[AI]
+assistant_name=CodExAI
+binary=/usr/local/bin/codex-ai
+settings_gui=/usr/local/bin/codus-settings
+default_model=gpt-4o-mini
+config_dir=~/.config/codus-os
+
+[Terminal]
+font=Monospace 12
+foreground=#39FF14
+background=#000000
+cursor=#39FF14
+
+[Packages]
+required=python3,python3-pip,python3-tk,xterm,git,curl,wget,build-essential,gcc,make,nodejs,npm,docker.io,openssh-client
+python_packages=openai
+
+[Autostart]
+welcome_screen=true
+codex_ai_tray=false

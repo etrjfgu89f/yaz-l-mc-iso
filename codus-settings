@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Codus OS Welcome
+Comment=Codus OS hoşgeldin ekranı ve sistem özeti
+Exec=bash -c 'sleep 2 && xterm -fa "Monospace" -fs 11 -bg "#000000" -fg "#39FF14" -title "Codus OS" -e bash --login -c "codus_welcome; echo; read -p \"Devam etmek için Enter...\" && exec bash"'
+Icon=/usr/share/codus-os/icons/leopard-logo.svg
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
+StartupNotify=false
+Terminal=false

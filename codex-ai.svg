@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=CodExAI
+GenericName=Yazılım Geliştirici AI Asistanı
+Comment=Codus OS entegre yapay zeka asistanı — kodlama ve terminal yardımı
+Exec=bash -c 'xterm -fa "Monospace" -fs 12 -bg "#000000" -fg "#39FF14" -title "CodExAI — Codus OS" -e /usr/local/bin/codex-ai'
+Icon=/usr/share/codus-os/icons/codex-ai.svg
+Terminal=false
+StartupNotify=true
+Categories=Development;AI;Utility;
+Keywords=AI;Yapay Zeka;Kod;Yazılım;Terminal;
+MimeType=
+X-GNOME-UsesNotifications=false

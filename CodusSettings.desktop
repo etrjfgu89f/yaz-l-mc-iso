@@ -1,0 +1,181 @@
+# ~/.bashrc — Codus OS Cyber-Leopard Shell Yapılandırması
+
+# Eğer interaktif değilse çık
+case $- in
+    *i*) ;;
+    *) return;;
+esac
+
+# ─────────────────────────────────────────────
+#  RENK TANIMLARI
+# ─────────────────────────────────────────────
+export NEON_GREEN='\033[38;2;57;255;20m'
+export NEON_GREEN_BOLD='\033[1;38;2;57;255;20m'
+export RESET='\033[0m'
+export BOLD='\033[1m'
+export DIM='\033[2m'
+export CYAN='\033[96m'
+export RED='\033[91m'
+export YELLOW='\033[93m'
+export BG_BLACK='\033[40m'
+
+# ─────────────────────────────────────────────
+#  HOŞGELDIN EKRANI (CodusOS ASCII Banner)
+# ─────────────────────────────────────────────
+codus_welcome() {
+    clear
+    echo -e "${NEON_GREEN_BOLD}"
+    cat << 'LEOPARD'
+          /\     /\
+         {  `---'  }
+         {  O   O  }
+         ~~>  V  <~~
+          \  \|/  /
+           `-----'____
+           /     \    \_
+          {       }\  )_\_   _
+          |  \_/  |/ /  \_\_/ )
+           \__/  /(_/     \__/
+             (__/
+LEOPARD
+    echo -e "${RESET}"
+    echo -e "${NEON_GREEN_BOLD}  ╔══════════════════════════════════════════╗"
+    echo -e "  ║         CODUS OS — CYBER-LEOPARD         ║"
+    echo -e "  ║      Yazılımcı İşletim Sistemi v1.0      ║"
+    echo -e "  ╚══════════════════════════════════════════╝${RESET}"
+    echo ""
+    echo -e "${DIM}  ┌─ SİSTEM ÖZETI ──────────────────────────────────┐${RESET}"
+    echo -e "${DIM}  │${RESET} Kullanıcı  : ${NEON_GREEN}$(whoami)${RESET}"
+    echo -e "${DIM}  │${RESET} Hostname   : ${NEON_GREEN}$(hostname)${RESET}"
+    echo -e "${DIM}  │${RESET} Kernel     : ${CYAN}$(uname -r)${RESET}"
+    echo -e "${DIM}  │${RESET} Zaman      : ${CYAN}$(date '+%Y-%m-%d %H:%M:%S')${RESET}"
+    echo -e "${DIM}  │${RESET} Uptime     : ${CYAN}$(uptime -p 2>/dev/null || uptime | awk '{print $3,$4}')${RESET}"
+    echo -e "${DIM}  │${RESET} RAM        : ${CYAN}$(free -h | awk 'NR==2{printf "%s / %s", $3, $2}')${RESET}"
+    echo -e "${DIM}  │${RESET} Disk (/)   : ${CYAN}$(df -h / | awk 'NR==2{print $3" / "$2" ("$5")"}')${RESET}"
+    echo -e "${DIM}  │${RESET} IP         : ${CYAN}$(hostname -I 2>/dev/null | awk '{print $1}' || echo 'N/A')${RESET}"
+    echo -e "${DIM}  └─────────────────────────────────────────────────┘${RESET}"
+    echo ""
+    echo -e "${NEON_GREEN}  Komutlar: ${RESET}codex-ai  │  codus-settings  │  codus-help"
+    echo ""
+}
+
+# İlk açılışta hoşgeldin ekranını göster
+if [ -z "$CODUS_WELCOME_SHOWN" ]; then
+    export CODUS_WELCOME_SHOWN=1
+    codus_welcome
+fi
+
+# ─────────────────────────────────────────────
+#  PROMPT AYARLARI
+# ─────────────────────────────────────────────
+git_branch() {
+    git branch 2>/dev/null | grep '^*' | sed 's/* //'
+}
+
+PS1='\[\033[38;2;57;255;20m\][\[\033[1m\]\u\[\033[0;38;2;57;255;20m\]@\h\[\033[0m\] \[\033[96m\]\W\[\033[38;2;57;255;20m\]$(git_branch 2>/dev/null | sed "s/\(.*\)/ [\1]/")]\[\033[0m\] \[\033[38;2;57;255;20m\]❯\[\033[0m\] '
+
+# ─────────────────────────────────────────────
+#  ALIAS TANIMLARI
+# ─────────────────────────────────────────────
+alias ll='ls -alF --color=auto'
+alias la='ls -A --color=auto'
+alias l='ls -CF --color=auto'
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+alias fgrep='fgrep --color=auto'
+alias egrep='egrep --color=auto'
+
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ....='cd ../../..'
+
+alias cls='clear'
+alias h='history'
+alias j='jobs -l'
+
+alias ports='ss -tulnp'
+alias myip='curl -s ifconfig.me'
+alias update='sudo apt update && sudo apt upgrade -y'
+
+alias py='python3'
+alias pip='pip3'
+alias venv='python3 -m venv'
+
+alias gs='git status'
+alias ga='git add'
+alias gc='git commit -m'
+alias gp='git push'
+alias gl='git log --oneline --graph --decorate'
+alias gd='git diff'
+
+alias dk='docker'
+alias dkps='docker ps'
+alias dkpsa='docker ps -a'
+alias dki='docker images'
+alias dkrm='docker rm'
+
+alias ai='codex-ai'
+alias settings='codus-settings'
+
+# ─────────────────────────────────────────────
+#  YARDIM FONKSİYONLARI
+# ─────────────────────────────────────────────
+codus-help() {
+    echo -e "${NEON_GREEN_BOLD}"
+    echo "  CODUS OS — KOMUT REHBERİ"
+    echo -e "${RESET}"
+    echo -e "  ${NEON_GREEN}codex-ai${RESET}           CodExAI yapay zeka asistanını başlat"
+    echo -e "  ${NEON_GREEN}codus-settings${RESET}     Grafik ayarlar panelini aç"
+    echo -e "  ${NEON_GREEN}codus-welcome${RESET}      Hoşgeldin ekranını yeniden göster"
+    echo -e "  ${NEON_GREEN}codus-help${RESET}         Bu yardım menüsünü göster"
+    echo ""
+    echo -e "  ${CYAN}Geliştirici Kısayolları:${RESET}"
+    echo -e "  ${DIM}ai${RESET}                 → codex-ai"
+    echo -e "  ${DIM}settings${RESET}           → codus-settings"
+    echo -e "  ${DIM}py${RESET}                 → python3"
+    echo -e "  ${DIM}gs / ga / gc / gp${RESET} → git status/add/commit/push"
+    echo -e "  ${DIM}dk / dkps${RESET}          → docker / docker ps"
+    echo -e "  ${DIM}ports${RESET}              → ss -tulnp (açık portlar)"
+    echo -e "  ${DIM}myip${RESET}               → Dış IP adresini göster"
+    echo ""
+}
+
+# ─────────────────────────────────────────────
+#  ORTAM DEĞİŞKENLERİ
+# ─────────────────────────────────────────────
+export EDITOR=nano
+export VISUAL=nano
+export HISTSIZE=10000
+export HISTFILESIZE=20000
+export HISTCONTROL=ignoreboth
+export HISTTIMEFORMAT="%Y-%m-%d %H:%M:%S  "
+shopt -s histappend
+shopt -s checkwinsize
+shopt -s globstar 2>/dev/null
+
+export PATH="$HOME/.local/bin:$HOME/bin:/usr/local/bin:$PATH"
+
+# Codus OS ayarlarını yükle (API anahtarı vb.)
+CODUS_SETTINGS="$HOME/.config/codus-os/settings.json"
+if [ -f "$CODUS_SETTINGS" ]; then
+    OPENAI_KEY=$(python3 -c "import json; d=json.load(open('$CODUS_SETTINGS')); print(d.get('openai_api_key',''))" 2>/dev/null)
+    if [ -n "$OPENAI_KEY" ]; then
+        export OPENAI_API_KEY="$OPENAI_KEY"
+    fi
+fi
+
+# Ek .bashrc dosyalarını yükle
+if [ -d "$HOME/.bashrc.d" ]; then
+    for f in "$HOME/.bashrc.d"/*.sh; do
+        [ -r "$f" ] && source "$f"
+    done
+fi
+
+# Tab completion
+if ! shopt -oq posix; then
+    if [ -f /usr/share/bash-completion/bash_completion ]; then
+        . /usr/share/bash-completion/bash_completion
+    elif [ -f /etc/bash_completion ]; then
+        . /etc/bash_completion
+    fi
+fi

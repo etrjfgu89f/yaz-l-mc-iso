@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Codus Ayarlar
+GenericName=Sistem Ayarları
+Comment=API anahtarları, tema ve port yönetimi
+Exec=/usr/local/bin/codus-settings
+Icon=/usr/share/codus-os/icons/settings.svg
+Terminal=false
+StartupNotify=true
+Categories=Settings;System;
+Keywords=Ayarlar;API;Tema;Port;
